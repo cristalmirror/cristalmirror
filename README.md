@@ -1,5 +1,5 @@
 ## Hi there 👋 I'm cristalmirror
-
+ 
 ## About Me
 
 I'm a Computer Engineering student who loves **low-level programming**. My main languages are **C** and **Rust**: I want to understand how systems work under the hood — memory, processes, the kernel, networking, cryptography — and use that knowledge to build infrastructure.
