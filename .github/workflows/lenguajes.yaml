@@ -1,0 +1,53 @@
+name: Actualizar lenguajes
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-lenguajes-main
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Generar tarjeta clara
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=cristalmirror&layout=compact&langs_count=8&card_width=400&hide_border=true&theme=default
+          path: profile/lenguajes.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generar tarjeta oscura
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=cristalmirror&layout=compact&langs_count=8&card_width=400&hide_border=true&theme=dark
+          path: profile/lenguajes-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Guardar tarjetas actualizadas
+        run: |
+          git add profile/lenguajes.svg profile/lenguajes-dark.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar gráfico de lenguajes"
+          git pull --rebase origin main
+          git push origin HEAD:main
