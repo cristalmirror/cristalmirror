@@ -72,9 +72,8 @@ Many of my projects are built with the help of manuals, technical documentation 
 ## 📊 Most Used Languages
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=cristalmirror&layout=compact&theme=dark&hide_border=true&langs_count=8&card_width=400">
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=cristalmirror&layout=compact&theme=default&hide_border=true&langs_count=8&card_width=400">
-  <img alt="Most used languages across my GitHub repositories" src="https://github-readme-stats.vercel.app/api/top-langs/?username=cristalmirror&layout=compact&theme=dark&hide_border=true&langs_count=8&card_width=400">
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/lenguajes-dark.svg">
+  <img alt="Porcentaje de uso de mis lenguajes de programación" src="./profile/lenguajes.svg">
 </picture>
 
 > Stats generated automatically from all my public repositories.
